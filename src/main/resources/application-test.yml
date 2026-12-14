@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  security:
+    jwt:
+      secret: test_jwt_secret_key_for_integration_tests_at_least_32_bytes_long_2026
+    otp:
+      hmac-secret: test_otp_hmac_secret_for_tests_2026
+  storage:
+    upload-dir: ./target/test-uploads
+  mail:
+    console-otp-logging: false
+    retry-base-delay-ms: 10
+    skip-domains:
+      - example.com
+      - example.org
+      - example.net
+      - .invalid
+      - .test
+      - .localhost
+  super-admin:
+    email: ${SUPER_ADMIN_EMAIL:admin@civic.gov}
+    initial-password: ${SUPER_ADMIN_INITIAL_PASSWORD:DemoPass@2026}
+  sla:
+    scheduler-enabled: false

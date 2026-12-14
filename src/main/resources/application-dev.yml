@@ -1,0 +1,55 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/complaints_db}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    out-of-order: true
+    locations: classpath:db/migration,classpath:db/dev-migration
+  mail:
+    host: ${DEV_MAILHOG_HOST:localhost}
+    port: ${DEV_MAILHOG_PORT:1025}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+            required: false
+          connectiontimeout: 8000
+          timeout: 8000
+          writetimeout: 8000
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      expiration-ms: 900000
+      refresh-expiration-ms: 604800000
+    otp:
+      hmac-secret: ${OTP_HMAC_SECRET:c2VjdXJlX290cF9obWFjX3NoYTI1Nl9zZWNyZXRfa2V5XzIwMjY=}
+      validity-minutes: 5
+      max-attempts: 3
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+  mail:
+    console-otp-logging: true
+
+logging:
+  level:
+    com.civic.complaints: DEBUG
+    org.springframework.security: INFO

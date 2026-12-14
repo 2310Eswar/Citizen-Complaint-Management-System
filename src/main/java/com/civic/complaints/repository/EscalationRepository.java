@@ -1,0 +1,12 @@
+package com.civic.complaints.repository;
+
+import com.civic.complaints.entity.Escalation;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface EscalationRepository extends JpaRepository<Escalation, UUID> {
+
+    List<Escalation> findByComplaintIdOrderByEscalatedAtAsc(UUID complaintId);
+}

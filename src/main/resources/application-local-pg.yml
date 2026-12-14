@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/complaint_app
+    username: ${LOCAL_PG_APP_USER:complaint_app}
+    password: ${LOCAL_PG_APP_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    user: ${LOCAL_PG_APP_USER:complaint_app}
+    password: ${LOCAL_PG_APP_PASSWORD}

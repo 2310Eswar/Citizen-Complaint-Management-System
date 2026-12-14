@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="${heading}">Notification</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F3F6F7;color:#102026;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Tamil',Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F3F6F7;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #D5DFE2;border-radius:8px;overflow:hidden;">
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0A5C63;padding:20px 24px;color:#FFFFFF;">
+              <div style="font-size:16px;font-weight:700;letter-spacing:-0.01em;" th:text="${brandName}">CivicDesk Municipal Portal</div>
+            </td>
+          </tr>
+
+          <!-- Redirect Notice (Non-prod only when configured) -->
+          <tr th:if="${intendedRecipient != null and !intendedRecipient.isEmpty()}">
+            <td style="background-color:#FEF3C7;border-bottom:1px solid #F59E0B;padding:10px 24px;font-size:12px;color:#92400E;">
+              <strong th:text="${intendedRecipientLabel}">Intended recipient</strong>:
+              <span th:text="${intendedRecipient}">user@domain</span>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:24px;">
+              <span th:style="${isUrgent}
+                ? 'display:inline-block;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;background-color:#FEF3C7;color:#B45309;border:1px solid #F59E0B;margin-bottom:12px;'
+                : 'display:inline-block;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;background-color:#E6F4F5;color:#0A5C63;border:1px solid #99D1D6;margin-bottom:12px;'"
+                th:text="${badge}">Update</span>
+
+              <h1 style="margin:0 0 12px 0;font-size:20px;line-height:1.35;color:#102026;" th:text="${heading}">Heading</h1>
+
+              <p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:#102026;" th:text="${greeting}">Hello,</p>
+
+              <p style="margin:0 0 18px 0;font-size:15px;line-height:1.6;color:#273B42;" th:text="${leadText}">Message details</p>
+
+              <!-- OTP Box -->
+              <div th:if="${isOtp}" style="margin:18px 0;padding:16px;background-color:#F3F6F7;border:1px solid #D5DFE2;border-left:4px solid #0A5C63;border-radius:6px;text-align:center;">
+                <div style="font-family:Consolas,'Courier New',monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#0A5C63;" th:text="${otp}">000000</div>
+                <p style="margin:10px 0 4px 0;font-size:13px;font-weight:600;color:#B45309;" th:text="${otpExpiryNote}">Expires in 5 minutes</p>
+                <p style="margin:0;font-size:12px;color:#4B6169;" th:text="${otpIgnoreNote}">Did not request this? Ignore it.</p>
+              </div>
+
+              <!-- Officer Onboarding Box (No Password Ever Shown) -->
+              <div th:if="${isOfficerCreated}" style="margin:16px 0;padding:14px;background-color:#FEF3C7;border:1px solid #F59E0B;border-radius:6px;font-size:14px;line-height:1.5;color:#78350F;" th:text="${officerNotice}">
+                Sign in with credentials from your administrator.
+              </div>
+
+              <!-- Complaint Summary Box (Privacy-safe: Ticket, Status, Level, Login-Required Link only) -->
+              <table th:if="${isComplaint}" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:16px 0;background-color:#F3F6F7;border:1px solid #D5DFE2;border-radius:6px;">
+                <tr>
+                  <td style="padding:12px 16px;font-size:13px;color:#4B6169;width:38%;" th:text="${ticketLabel}">Ticket</td>
+                  <td style="padding:12px 16px;font-size:14px;font-weight:700;font-family:Consolas,'Courier New',monospace;color:#102026;" th:text="${ticketNo}">CMP-2026-000001</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 16px;font-size:13px;color:#4B6169;border-top:1px solid #D5DFE2;" th:text="${statusLabel}">Status</td>
+                  <td style="padding:10px 16px;font-size:14px;font-weight:600;color:#0A5C63;border-top:1px solid #D5DFE2;" th:text="${status}">SUBMITTED</td>
+                </tr>
+                <tr th:if="${levelLabel != null and !levelLabel.isEmpty()}">
+                  <td style="padding:10px 16px;font-size:13px;color:#4B6169;border-top:1px solid #D5DFE2;" th:text="${levelLabelTitle}">Escalation Level</td>
+                  <td style="padding:10px 16px;font-size:14px;font-weight:600;color:#B45309;border-top:1px solid #D5DFE2;" th:text="${levelLabel}">Level 1</td>
+                </tr>
+              </table>
+
+              <p th:if="${isComplaint}" style="margin:0 0 16px 0;font-size:13px;color:#4B6169;" th:text="${loginRequiredNote}">Sign in required to view full record.</p>
+
+              <!-- Action Button -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0 8px 0;">
+                <tr>
+                  <td style="border-radius:6px;background-color:#0A5C63;">
+                    <a th:href="${actionUrl}" style="display:inline-block;padding:12px 20px;font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:6px;" th:text="${ctaText}">Open Portal</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:16px 24px;background-color:#F8FAFB;border-top:1px solid #D5DFE2;font-size:12px;line-height:1.5;color:#4B6169;" th:text="${footerNote}">
+              Automated civic service notification. Do not reply to this email.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

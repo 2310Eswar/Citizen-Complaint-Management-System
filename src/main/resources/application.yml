@@ -1,0 +1,165 @@
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: complaints-backend
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  thymeleaf:
+    check-template-location: true
+  messages:
+    basename: messages,mail/messages
+    encoding: UTF-8
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    env:
+      show-values: never
+    configprops:
+      show-values: never
+
+# OpenAPI Specification
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# Application-Specific Defaults (No usable security secret defaults in base/default config)
+app:
+  security:
+    jwt:
+      expiration-ms: ${JWT_EXPIRATION_MS:900000}
+      refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+    otp:
+      validity-minutes: 5
+      max-attempts: 3
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      certs-url: ${GOOGLE_CERTS_URL:https://www.googleapis.com/oauth2/v3/certs}
+  storage:
+    upload-dir: ${UPLOAD_DIR:./uploads}
+    max-files: 3
+    max-file-size-bytes: 5242880  # 5 MB
+    max-total-bytes: 15728640     # 15 MB across 3 files
+    max-pixel-width: 8192
+    max-pixel-height: 8192
+    max-total-pixels: 25000000
+    thumbnail-max-dimension: 480
+    exif-match-radius-meters: ${PHOTO_EXIF_MATCH_RADIUS_METERS:250.0}
+    orphan-grace-minutes: 60
+    orphan-cleanup-rate-ms: 1800000
+  geocoding:
+    user-agent: ${NOMINATIM_USER_AGENT:CitizenComplaintReportingSystem-UniversityProject/1.0}
+    contact-email: ${NOMINATIM_CONTACT_EMAIL:admin@civic.gov}
+    base-url: ${NOMINATIM_BASE_URL:https://nominatim.openstreetmap.org}
+    rate-limit-per-second: ${NOMINATIM_RATE_LIMIT_PER_SEC:1.0}
+    connect-timeout-ms: ${NOMINATIM_CONNECT_TIMEOUT_MS:4000}
+    read-timeout-ms: ${NOMINATIM_READ_TIMEOUT_MS:4000}
+    user-rate-limit-per-min: ${GEO_RATE_LIMIT_PER_MIN:30}
+  geo:
+    default-center:
+      lat: ${GEO_DEFAULT_LAT:13.0827}
+      lng: ${GEO_DEFAULT_LNG:80.2707}
+    service-area:
+      name: Chennai
+      min-lat: ${SERVICE_AREA_MIN_LAT:12.80}
+      max-lat: ${SERVICE_AREA_MAX_LAT:13.30}
+      min-lng: ${SERVICE_AREA_MIN_LNG:79.95}
+      max-lng: ${SERVICE_AREA_MAX_LNG:80.38}
+      center-lat: 13.0827
+      center-lng: 80.2707
+    service-areas:
+      - name: Chennai
+        min-lat: ${SERVICE_AREA_MIN_LAT:12.80}
+        max-lat: ${SERVICE_AREA_MAX_LAT:13.30}
+        min-lng: ${SERVICE_AREA_MIN_LNG:79.95}
+        max-lng: ${SERVICE_AREA_MAX_LNG:80.38}
+        center-lat: 13.0827
+        center-lng: 80.2707
+      - name: Coimbatore
+        min-lat: 10.90
+        max-lat: 11.15
+        min-lng: 76.85
+        max-lng: 77.10
+        center-lat: 11.0168
+        center-lng: 76.9558
+  complaints:
+    timezone: ${APP_TIMEZONE:Asia/Kolkata}
+    duplicate-radius-meters: 50.0
+    rate-limit-per-hour: ${COMPLAINT_RATE_LIMIT_PER_HOUR:3}
+    rate-limit-per-day: ${COMPLAINT_RATE_LIMIT_PER_DAY:10}
+    rate-limit-ip-per-hour: ${COMPLAINT_RATE_LIMIT_IP_PER_HOUR:20}
+    nearby-rate-limit-per-min: ${NEARBY_RATE_LIMIT_PER_MIN:30}
+    comment-rate-limit-per-min: ${COMMENT_RATE_LIMIT_PER_MIN:10}
+    comment-ip-rate-limit-per-min: ${COMMENT_IP_RATE_LIMIT_PER_MIN:30}
+  assignment:
+    mode: ${APP_ASSIGNMENT_MODE:MANUAL}
+    retry-after-seconds: ${ASSIGNMENT_RETRY_AFTER_SECONDS:30}
+    sweep-rate-ms: ${ASSIGNMENT_SWEEP_RATE_MS:60000}
+  sla:
+    check-rate-ms: ${SLA_CHECK_RATE_MS:60000}          # 1 minute
+    stale-awaiting-days: ${SLA_STALE_AWAITING_DAYS:7}
+    min-hours: 1
+    max-resolution-hours: 720
+    max-escalation-hours: 360
+    min-time-scale: 0.001
+    max-time-scale: 10.0
+  ward:
+    max-area-sq-km: 500.0
+    max-overlap-sq-meters: 100.0
+  pagination:
+    max-page-size: 50
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+  public-url: ${APP_PUBLIC_URL:http://localhost:5173}
+  mail:
+    from: ${MAIL_FROM:noreply@civic.gov}
+    from-name: ${MAIL_FROM_NAME:CivicDesk Municipal Portal}
+    redirect-to: ${MAIL_REDIRECT_TO:}
+    redirect-enabled: ${MAIL_REDIRECT_ENABLED:false}
+    test-to: ${MAIL_TEST_TO:}
+    daily-cap: ${MAIL_DAILY_CAP:400}
+    recipient-hourly-cap: ${MAIL_RECIPIENT_HOURLY_CAP:10}
+    retry-max-attempts: 3
+    retry-base-delay-ms: 1000
+    console-otp-logging: false
+    skip-reserved-domains: true
+    skip-domains:
+      - example.com
+      - example.org
+      - example.net
+      - .invalid
+      - .test
+      - .localhost
+      - civic.gov
+      - demo.com
+  super-admin:
+    email: ${SUPER_ADMIN_EMAIL:}
+    initial-password: ${SUPER_ADMIN_INITIAL_PASSWORD:}
+  ai:
+    provider: ${GEMINI_PROVIDER:aistudio}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    base-url: ${GEMINI_BASE_URL:}
+    rate-limit-per-min: ${AI_RATE_LIMIT_PER_MIN:10}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${AI_READ_TIMEOUT_MS:20000}

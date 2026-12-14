@@ -1,0 +1,20 @@
+﻿# Maven
+target/
+.mvn/
+*.iml
+
+# IDE / OS
+.idea/
+.explyt/
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# Environment & Credentials
+.env
+.env.local
+.env.*.local
+
+# Uploads & Logs
+uploads/
+*.log
