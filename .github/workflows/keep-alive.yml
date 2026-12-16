@@ -1,0 +1,17 @@
+name: Keep Render Backend Warm
+
+on:
+  schedule:
+    # Render Free tier spins down after 15 minutes of inactivity; ping every 14 minutes
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render backend
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 --max-time 60 \
+            -w "\nHTTP %{http_code} in %{time_total}s\n" \
+            "https://citizen-complaint-management-system-b6u8.onrender.com/api/public/settings"
